@@ -1,26 +1,53 @@
-// Fortnite hero carousel + overlays + mobile nav
+// Fortnite replica — carousel + overlays + mobile nav (guarded for subpages)
 
 (function () {
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const dotsWrap = document.getElementById('dots');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const hero = document.getElementById('hero');
-  const burger = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
+  const $ = (id) => document.getElementById(id);
 
+  /* ---------------- MOBILE MENU ---------------- */
+  const burger = $('burger');
+  const mobileMenu = $('mobileMenu');
+  if (burger && mobileMenu) {
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
+  }
+
+  /* ---------------- HERO CAROUSEL ---------------- */
+  const hero = $('hero');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = $('dots');
+  const prevBtn = $('prevBtn');
+  const nextBtn = $('nextBtn');
   const AUTOPLAY_MS = 6500;
   let index = 0;
   let timer = null;
+  let dots = [];
 
-  // build dots
-  const dots = slides.map((_, i) => {
-    const d = document.createElement('button');
-    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-    d.addEventListener('click', () => goTo(i, true));
-    dotsWrap.appendChild(d);
-    return d;
-  });
+  if (hero && slides.length && dotsWrap) {
+    dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      d.addEventListener('click', () => goTo(i, true));
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    if (nextBtn) nextBtn.addEventListener('click', () => next(true));
+    if (prevBtn) prevBtn.addEventListener('click', () => prev(true));
+
+    hero.addEventListener('mouseenter', () => clearInterval(timer));
+    hero.addEventListener('mouseleave', restart);
+
+    let touchX = null;
+    hero.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) (dx < 0 ? next(true) : prev(true));
+      touchX = null;
+    }, { passive: true });
+
+    render();
+    restart();
+  }
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
@@ -41,35 +68,15 @@
     timer = setInterval(() => next(false), AUTOPLAY_MS);
   }
 
-  nextBtn.addEventListener('click', () => next(true));
-  prevBtn.addEventListener('click', () => prev(true));
+  /* ---------- "HOW WOULD YOU LIKE TO PLAY?" OVERLAY ---------- */
+  const platformOverlay = $('platformOverlay');
+  const downloadBtn = $('downloadBtn');
+  const platformClose = $('platformClose');
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') next(true);
-    if (e.key === 'ArrowLeft') prev(true);
-    if (e.key === 'Escape') { closePlatform(); closeVideo(); closePatch(); }
-  });
-
-  hero.addEventListener('mouseenter', () => clearInterval(timer));
-  hero.addEventListener('mouseleave', restart);
-
-  // touch swipe
-  let touchX = null;
-  hero.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) (dx < 0 ? next(true) : prev(true));
-    touchX = null;
-  }, { passive: true });
-
-  // mobile menu
-  burger.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
-
-  // ---------- "How would you like to play?" overlay ----------
-  const platformOverlay = document.getElementById('platformOverlay');
-  const downloadBtn = document.getElementById('downloadBtn');
-  const platformClose = document.getElementById('platformClose');
+  if (platformOverlay && downloadBtn && platformClose) {
+    downloadBtn.addEventListener('click', (e) => { e.preventDefault(); openPlatform(); });
+    platformClose.addEventListener('click', closePlatform);
+  }
 
   function openPlatform() {
     platformOverlay.classList.add('is-open');
@@ -80,15 +87,18 @@
     platformOverlay.setAttribute('aria-hidden', 'true');
   }
 
-  downloadBtn.addEventListener('click', (e) => { e.preventDefault(); openPlatform(); });
-  platformClose.addEventListener('click', closePlatform);
-
-  // ---------- trailer video modal ----------
-  const videoModal = document.getElementById('videoModal');
-  const videoFrame = document.getElementById('videoFrame');
-  const trailerBtn = document.getElementById('trailerBtn');
-  const videoClose = document.getElementById('videoClose');
+  /* ---------------- TRAILER VIDEO MODAL ---------------- */
+  const videoModal = $('videoModal');
+  const videoFrame = $('videoFrame');
+  const trailerBtn = $('trailerBtn');
+  const videoClose = $('videoClose');
   const VIDEO_ID = 'JgPXMxW7zJk'; // C2S2 Top Secret trailer
+
+  if (videoModal && videoFrame && trailerBtn && videoClose) {
+    trailerBtn.addEventListener('click', (e) => { e.preventDefault(); openVideo(); });
+    videoClose.addEventListener('click', closeVideo);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideo(); });
+  }
 
   function openVideo() {
     videoFrame.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
@@ -101,11 +111,7 @@
     videoModal.setAttribute('aria-hidden', 'true');
   }
 
-  trailerBtn.addEventListener('click', (e) => { e.preventDefault(); openVideo(); });
-  videoClose.addEventListener('click', closeVideo);
-  videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideo(); });
-
-  // ---------- patch notes detail overlay ----------
+  /* ---------------- PATCH NOTES DETAIL OVERLAY ---------------- */
   const PATCH_DATA = {
     'v12.41': {
       title: 'Classified v12.41 Patch Notes',
@@ -171,11 +177,22 @@
     }
   };
 
-  const patchModal = document.getElementById('patchModal');
-  const patchClose = document.getElementById('patchClose');
-  const patchTitle = document.getElementById('patchTitle');
-  const patchDate = document.getElementById('patchDate');
-  const patchSections = document.getElementById('patchSections');
+  const patchModal = $('patchModal');
+  const patchClose = $('patchClose');
+  const patchTitle = $('patchTitle');
+  const patchDate = $('patchDate');
+  const patchSections = $('patchSections');
+
+  if (patchModal && patchClose && patchTitle && patchDate && patchSections) {
+    document.querySelectorAll('.pcard[data-version]').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPatch(card.dataset.version);
+      });
+    });
+    patchClose.addEventListener('click', closePatch);
+    patchModal.addEventListener('click', (e) => { if (e.target === patchModal) closePatch(); });
+  }
 
   function openPatch(version) {
     const data = PATCH_DATA[version];
@@ -195,15 +212,14 @@
     patchModal.setAttribute('aria-hidden', 'true');
   }
 
-  document.querySelectorAll('.pcard').forEach(card => {
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      openPatch(card.dataset.version);
-    });
+  /* ---------------- GLOBAL KEYS ---------------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && hero && slides.length) next(true);
+    if (e.key === 'ArrowLeft' && hero && slides.length) prev(true);
+    if (e.key === 'Escape') {
+      if (platformOverlay) closePlatform();
+      if (videoModal) closeVideo();
+      if (patchModal) closePatch();
+    }
   });
-  patchClose.addEventListener('click', closePatch);
-  patchModal.addEventListener('click', (e) => { if (e.target === patchModal) closePatch(); });
-
-  render();
-  restart();
 })();

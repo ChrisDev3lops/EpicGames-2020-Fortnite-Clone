@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News | Classified</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__left">
+      <a href="index.html" class="nav__logo" aria-label="Classified">
+        <img src="assets/Logo.png" alt="Classified" />
+      </a>
+
+      <span class="nav__divider" aria-hidden="true"></span>
+
+      <nav class="nav__links">
+        <a href="status.html">Status</a>
+        <a href="donate.html">Donate</a>
+        <a href="shop.html">Shop</a>
+        <a href="news.html" class="is-current">News</a>
+      </nav>
+    </div>
+
+    <div class="nav__right">
+      <button class="nav__icon" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none"
+             stroke="#e8e8e8" stroke-width="2" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <line x1="15.5" y1="15.5" x2="21" y2="21" />
+        </svg>
+      </button>
+
+      <button class="nav__icon" aria-label="Choose language">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+             stroke="#e8e8e8" stroke-width="1.7">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <line x1="3.2" y1="9.5" x2="20.8" y2="9.5" />
+          <line x1="3.2" y1="14.5" x2="20.8" y2="14.5" />
+        </svg>
+      </button>
+
+      <a href="#" class="nav__signin">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="#e8e8e8" aria-hidden="true">
+          <circle cx="12" cy="8" r="4.2" />
+          <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
+        </svg>
+        <span>Sign In</span>
+      </a>
+
+      <a href="#" class="nav__download" id="downloadBtn">Download</a>
+
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="status.html">Status</a>
+    <a href="donate.html">Donate</a>
+    <a href="shop.html">Shop</a>
+    <a href="news.html">News</a>
+  </div>
+
+  <main class="page">
+    <div class="page__inner">
+      <h1 class="page__title">News</h1>
+      <p class="page__sub">The latest updates and announcements from the Classified team.</p>
+
+      <a href="#" class="nfeature">
+        <div class="nfeature__content">
+          <p class="nfeature__eyebrow">Chapter 2 - Season 2</p>
+          <h3 class="nfeature__title">Top Secret</h3>
+          <p class="nfeature__desc">The Agency is calling. Choose your side, complete missions, and unlock Chapter 2 - Season 2's Battle Pass agents.</p>
+          <span class="btn btn--yellow">Learn More</span>
+        </div>
+      </a>
+
+      <div class="patchnotes__grid">
+        <a href="index.html" class="pcard">
+          <div class="pcard__img" style="background-image:url('assets/slide2-keyart.jpg')">
+            <span class="pcard__badge">v12.41</span>
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__date">Apr 21, 2020</p>
+            <h3 class="pcard__name">Classified v12.41 Patch Notes</h3>
+            <p class="pcard__desc">Latest Chapter 2 - Season 2 build with stability improvements and backend updates.</p>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pcard__img" style="background-image:url('assets/bp-donut.png')">
+            <span class="pcard__badge">Announcement</span>
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__date">Apr 15, 2020</p>
+            <h3 class="pcard__name">Welcome to Classified</h3>
+            <p class="pcard__desc">Chapter 2 - Season 2 is now playable. Create an account, download the client, and drop in.</p>
+          </div>
+        </a>
+
+        <a href="#" class="pcard">
+          <div class="pcard__img" style="background-image:url('assets/slide-battlepass.jpg')">
+            <span class="pcard__badge">Update</span>
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__date">Apr 2, 2020</p>
+            <h3 class="pcard__name">Season Extended</h3>
+            <p class="pcard__desc">More time to finish your Battle Pass. Season 2 has been extended with new overtime challenges.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__main">
+        <nav class="footer__links">
+          <a href="#">Home</a>
+          <a href="#">Battle Pass</a>
+          <a href="#">Watch</a>
+          <a href="#">Get Fortnite</a>
+          <a href="#">News</a>
+          <a href="#">FAQ</a>
+          <a href="#">Forums</a>
+          <a href="#">EULA</a>
+          <a href="#">Competitive</a>
+          <a href="#">V-Bucks Card</a>
+          <a href="#">Help</a>
+          <a href="#">Safety and Security</a>
+          <a href="#">Community Rules</a>
+        </nav>
+
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.4-1.5h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8V11H8v3h2.5v8h3z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22.5 5.8c-.8.4-1.7.6-2.6.8.9-.6 1.6-1.5 1.9-2.5-.9.5-1.8.9-2.8 1.1a4.4 4.4 0 0 0-3.3-1.3c-2.5 0-4.5 2-4.5 4.5 0 .4 0 .7.1 1-3.7-.2-7-2-9.2-4.7-.4.7-.6 1.4-.6 2.3 0 1.6.8 3 2 3.8-.7 0-1.4-.2-2-.5v.1c0 2.2 1.5 4 3.6 4.4-.4.1-.8.2-1.2.2-.3 0-.6 0-.8-.1.5 1.7 2.1 3 4 3-1.5 1.2-3.3 1.9-5.3 1.9-.3 0-.7 0-1-.1 1.9 1.2 4.2 1.9 6.6 1.9 8 0 12.3-6.6 12.3-12.3v-.6c.8-.6 1.5-1.4 2.1-2.3z"/></svg></a>
+          <a href="#" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M4.3 2L2.5 6v14h4v3h3l3-3h4l5-5V2H4.3zm15.2 12l-3 3h-4l-3 3v-3H6V4h13.5v10zM16 8h2v5h-2zM11 8h2v5h-2z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.3-.4-4.9c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-8.8.3c-.9.2-1.6.9-1.8 1.8C1 8.7 1 12 1 12s0 3.3.4 4.9c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 8.8-.3c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.9.4-4.9zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Snapchat"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.9 0-4.9 2.1-4.9 5v1.5c-.7-.2-1.4-.3-1.8 0-.6.4-.4 1 .4 1.4.9.5 1.7 1.1 1.9 1.7.1.4-.1 1.2-1.3 1.8-.9.5-2 .8-2.4 1-.5.3-.4.8.2 1 .7.2 1.3.3 1.8.4.1.5.3.9.7 1 .7.2 1.8-.3 2.6.1.9.4 1.6 1.1 2.8 1.1 1.2 0 2-.7 2.8-1.1.8-.4 1.9.1 2.6-.1.4-.1.6-.5.7-1 .5-.1 1.2-.2 1.9-.4.6-.2.6-.7.1-1-.5-.2-1.6-.5-2.4-1-1.2-.6-1.4-1.4-1.3-1.8.2-.6 1-1.2 1.9-1.7.8-.4 1-1 .4-1.4-.5-.3-1.2-.2-1.9 0V7.5c0-2.9-2-5-4.9-5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__brands">
+        <a href="#" class="footer__brand" aria-label="Epic Games">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5 19.5 5.2v6.9c0 4.6-3 7.6-7.5 9.4-4.5-1.8-7.5-4.8-7.5-9.4V5.2L12 2.5z"/></svg>
+          <span>Epic Games</span>
+        </a>
+        <a href="#" class="footer__brand" aria-label="Unreal Engine">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2c.6 0 1 .5 1 1v8.6c0 .6.3 1 .8 1.3.5-.2 1.3-.7 1.9-1.2a1 1 0 0 1 1.4.2l1.7 2.2a.9.9 0 0 1-.2 1.3A9.7 9.7 0 0 1 12 21.7a9.7 9.7 0 0 1-6.6-3.1.9.9 0 0 1-.2-1.3l1.7-2.2a1 1 0 0 1 1.4-.2c.6.5 1.4 1 1.9 1.2.5-.3.8-.7.8-1.3V6.2c0-.5.4-1 1-1z"/></svg>
+          <span>Unreal Engine</span>
+        </a>
+        <span class="footer__brand footer__brand--icon" aria-label="PC">
+          <svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg>
+        </span>
+        <span class="footer__brand footer__brand--icon" aria-label="Mac">
+          <svg viewBox="0 0 24 24"><path d="M16.7 12.9c0-1.9 1.6-2.9 1.6-2.9-.9-1.3-2.2-1.4-2.6-1.4-1.1-.1-2.2.7-2.7.7-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.7-1.2 2.1-.3 5.3.9 7 .6.9 1.3 1.8 2.2 1.8.9 0 1.2-.6 2.3-.6s1.4.6 2.3.6c.9 0 1.6-.9 2.2-1.7.7-1 .9-2 1-2-.1 0-2-.8-2-2.6zM15 7.2c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.7-.5 2.2-1.1z"/></svg>
+        </span>
+        <span class="footer__brand footer__brand--icon" aria-label="PlayStation">
+          <svg viewBox="0 0 24 24"><path d="M13 2l7 2.5V14l-7-2.2V2zM10 3v12.5l-4-1.4V4.8L10 3zM2 18.5l12-2.5v2.7l-9 2v3.3l-3-1.3v-4.2zM15 15l7-1v2.3l-7 1.5V15zM15 17.5l4-.6v2.4l-4 .8v-2.6z"/></svg>
+        </span>
+        <span class="footer__brand footer__brand--icon" aria-label="Xbox">
+          <svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1c-1.4 1-2.9 2.5-4 3.8 1.5-.9 2.7-1.8 4-2.2 1.3.4 2.5 1.3 4 2.2-1.1-1.3-2.6-2.8-4-3.8zM4.2 7.5c1.2 2.3 2.8 4.9 4.5 7.5-1.7 2.1-3.2 3.5-4.5 4.3a10 10 0 0 0 5.3 1.9c1.2-.6 2-1.5 2.5-2.5.5 1 1.3 1.9 2.5 2.5 1.8.3 3.8-.4 5.3-1.9-1.3-.8-2.8-2.2-4.5-4.3 1.7-2.6 3.3-5.2 4.5-7.5-1.5.9-3 2-4.6 3.1-.8.6-1.5 1.2-2.2 1.7-.7-.5-1.4-1.1-2.2-1.7-1.6-1.1-3.1-2.2-4.6-3.1z"/></svg>
+        </span>
+        <span class="footer__brand" aria-label="iOS">iOS</span>
+        <span class="footer__brand footer__brand--icon" aria-label="Nintendo Switch">
+          <svg viewBox="0 0 24 24"><path d="M5.5 3H11v18H6.5C4.6 21 3 20 3 18V5c0-1.2 1.2-2 2.5-2zm1.2 4.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM13 3h4.5C19 3 21 4 21 6v12c0 2-1.6 3-3.5 3H13V3zm4.7 13.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg>
+        </span>
+        <span class="footer__brand footer__brand--icon" aria-label="Android">
+          <svg viewBox="0 0 24 24"><path d="M6.3 10.5a5.7 5.7 0 0 1 11.4 0H6.3zm4-2.1a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6zm3.4 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6zM8 3.4l1 1.7M16 3.4l-1 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4 11.5a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1zm2 0h12v5a2 2 0 0 1-2 2h-1v2.6a.9.9 0 0 1-1.8 0v-2.6h-2.6v2.6a.9.9 0 0 1-1.8 0v-2.6H8a2 2 0 0 1-2-2v-5zm14 0a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1z"/></svg>
+        </span>
+      </div>
+
+      <div class="footer__legal">
+        <img class="footer__rating" src="assets/esrb.png" alt="ESRB Teen" />
+        <div class="footer__legaltext">
+          <div class="footer__legallinks">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+          <p>&copy; 2020, Epic Games, Inc. Epic, Epic Games, the Epic Games logo, Fortnite, the Fortnite logo, Unreal, Unreal Engine 4 and UE4 are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="platform" id="platformOverlay" aria-hidden="true">
+    <div class="platform__inner">
+      <button class="platform__close" id="platformClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1e1e1e"
+             stroke-width="3.2" stroke-linecap="round">
+          <line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/>
+        </svg>
+      </button>
+      <h2 class="platform__title">How Would You Like To Play?</h2>
+      <div class="platform__tiles">
+        <a href="#" class="tile">
+          <svg viewBox="0 0 48 40" class="tile__icon" aria-hidden="true">
+            <path fill="#000" d="M26 1l14 5v19.5L26 21V1z"/>
+            <path fill="#000" d="M21 3v24.5l-8-2.7V7.4l8-4.4z"/>
+            <path fill="#000" d="M4 36c6-2.6 14-4.8 22-6.1v4.9c-4.8.8-9.6 2-14 3.4v5.3L4 40.3v-4.3z"/>
+            <path fill="#000" d="M30 29.6l14-2.1v4.7l-14 3v-5.6z"/>
+            <path fill="#000" d="M30 34.8l8-1.2v4.8l-8 1.5v-5.1z"/>
+          </svg>
+          <span class="tile__label">PlayStation</span>
+        </a>
+        <a href="#" class="tile">
+          <svg viewBox="0 0 48 48" class="tile__icon" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#000"/>
+            <path fill="#ffee00" d="M24 6c-3 2.2-6.2 5.3-8.7 8.2 3.2-2 5.7-4 8.7-4.8 3 .8 5.5 2.8 8.7 4.8C30.2 11.3 27 8.2 24 6z"/>
+            <path fill="#ffee00" d="M8 14c2.5 5 6 10.5 9.7 16-3.7 4.6-6.9 7.6-9.7 9.4 3.2 1.8 7.7 2.6 11.6 1.9 2.5-1.4 4.4-3.3 6.4-5.4 2 2.1 3.9 4 6.4 5.4 3.9.7 8.4-.1 11.6-1.9-2.8-1.8-6-4.8-9.7-9.4 3.7-5.5 7.2-11 9.7-16-3.2 1.9-6.6 4.3-9.9 6.7-1.7 1.4-3.2 2.6-4.1 3.5-.9-.9-2.4-2.1-4.1-3.5C14.6 18.3 11.2 15.9 8 14z"/>
+          </svg>
+          <span class="tile__label">Xbox</span>
+        </a>
+        <a href="#" class="tile">
+          <svg viewBox="0 0 48 48" class="tile__icon" aria-hidden="true">
+            <path fill="#000" d="M11 4h9v40h-9c-4 0-6.5-2-6.5-6V8C4.5 6 7 4 11 4z"/>
+            <circle cx="14.5" cy="13" r="3.4" fill="#ffee00"/>
+            <path fill="#000" d="M28 4h9c4 0 6.5 2 6.5 4v30c0 4-3 6-6.5 6h-9V4z"/>
+            <circle cx="34.5" cy="34" r="3.4" fill="#ffee00"/>
+          </svg>
+          <span class="tile__label">Nintendo Switch</span>
+        </a>
+        <a href="#" class="tile">
+          <svg viewBox="0 0 56 44" class="tile__icon" aria-hidden="true">
+            <rect x="2" y="10" width="15" height="28" rx="1.5" fill="#000"/>
+            <rect x="5" y="14" width="9" height="2.4" fill="#ffee00"/>
+            <rect x="5" y="19" width="9" height="2.4" fill="#ffee00"/>
+            <rect x="21" y="4" width="33" height="24" rx="1.5" fill="#000"/>
+            <rect x="23.5" y="6.5" width="28" height="19" fill="#ffee00"/>
+            <rect x="34" y="28" width="7" height="5" fill="#000"/>
+            <rect x="29" y="33" width="17" height="3" fill="#000"/>
+          </svg>
+          <span class="tile__label">PC/Mac</span>
+        </a>
+        <a href="#" class="tile">
+          <svg viewBox="0 0 30 48" class="tile__icon" aria-hidden="true">
+            <rect x="2" y="2" width="26" height="44" rx="4" fill="#000"/>
+            <rect x="5" y="6.5" width="20" height="32" fill="#ffee00"/>
+            <circle cx="15" cy="42.5" r="2.2" fill="#ffee00"/>
+          </svg>
+          <span class="tile__label">Mobile</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
