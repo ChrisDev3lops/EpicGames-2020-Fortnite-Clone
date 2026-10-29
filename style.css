@@ -1,0 +1,902 @@
+/* ============================================================
+   Fortnite.com replica — May 2020 snapshot (Chapter 2 Season 2)
+   ============================================================ */
+
+:root {
+  --nav-h: 56px;
+  --yellow: #ffee00;
+  --yellow-hover: #e4d500;
+  --blue: #4dccfa;
+  --nav-bg: #2a2a2a;
+  --overlay-blue: rgba(16, 110, 160, 0.97);
+  --teal: #1ac5d9;
+  --text: #ffffff;
+  --font-body: 'Open Sans', sans-serif;
+  --font-cond: 'Oswald', sans-serif;
+  --font-display: 'Anton', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: #000;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { background: none; border: none; cursor: pointer; font-family: inherit; }
+
+/* ============================ NAV ============================ */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.nav__left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 22px 0 16px;
+}
+
+.nav__logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.nav__divider {
+  width: 1px;
+  height: 24px;
+  background: #3a3a3a;
+  margin-right: 18px;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 4px;
+}
+
+.nav__links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #d9d9d9;
+  padding: 0 11px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 0;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav__links a:hover { color: #fff; }
+.nav__links a:hover::after { transform: scaleX(1); }
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 100%;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.nav__icon:hover { opacity: 1; }
+
+.nav__signin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 18px 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e8e8e8;
+}
+
+.nav__signin:hover { color: #fff; }
+
+.nav__download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 34px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.15s ease;
+}
+
+.nav__download:hover { background: var(--yellow-hover); }
+
+/* burger (mobile only) */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 18px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+}
+
+.nav__mobile {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  background: #141414;
+  z-index: 99;
+  flex-direction: column;
+  padding: 10px 0;
+}
+
+.nav__mobile.is-open { display: flex; }
+
+.nav__mobile a {
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #d9d9d9;
+  border-bottom: 1px solid #222;
+}
+
+/* ============================ HERO ============================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- slide 1 : Top Secret keyart --- */
+.slide--topsecret .slide__bg {
+  background-image: url('assets/slide-topsecret.png');
+  background-color: #b34a12;
+}
+
+/* --- slide 2 : Battle Pass (Brutus + henchman) --- */
+.slide--battlepass .slide__bg {
+  background-image: url('assets/slide-battlepass.jpg');
+  background-color: #000;
+}
+
+.slide__content {
+  position: absolute;
+  left: 13.5%;
+  top: 54%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.slide__content--center {
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide__eyebrow {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  margin-bottom: 10px;
+}
+
+.slide__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(56px, 7.4vw, 96px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.slide__title--blue { color: var(--blue); }
+.slide__title--white { color: #fff; }
+
+.slide__logoimg {
+  width: clamp(300px, 34vw, 560px);
+  height: auto;
+  display: block;
+  margin: 4px 0 30px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+
+.slide__sub {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 10px 0 34px;
+}
+
+.slide__trailer {
+  position: absolute;
+  right: 38px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 6;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.slide__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transition: background 0.15s ease;
+}
+
+.slide__trailer:hover .slide__play { background: rgba(255, 255, 255, 0.18); }
+
+/* ============================ BUTTON ============================ */
+
+.btn {
+  display: inline-block;
+  padding: 15px 38px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn--yellow {
+  background: var(--yellow);
+  color: #000;
+}
+
+.btn--yellow:hover { background: var(--yellow-hover); }
+.btn:active { transform: scale(0.97); }
+
+/* ======================= CAROUSEL UI ======================= */
+
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hero:hover .hero__arrow { opacity: 0.9; }
+.hero__arrow:hover { opacity: 1 !important; }
+
+.hero__arrow--prev { left: 14px; }
+.hero__arrow--next { right: 14px; }
+
+.hero__dots {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.hero__dots button {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero__dots button.is-active {
+  background: #fff;
+  transform: scale(1.15);
+}
+
+/* ============== "HOW WOULD YOU LIKE TO PLAY?" OVERLAY ============== */
+
+.platform {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--overlay-blue);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.platform::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/overlay-pattern.png');
+  background-size: cover;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.platform.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.platform__inner {
+  position: relative;
+  width: min(820px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.platform__close {
+  position: absolute;
+  top: -110px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.platform__close:hover { transform: scale(1.07); }
+
+.platform__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 4.2vw, 52px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.platform__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.tile {
+  width: 176px;
+  height: 176px;
+  background: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.tile:hover {
+  transform: scale(1.04);
+  background: var(--yellow-hover);
+}
+
+.tile__icon {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.tile__label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 8px;
+}
+
+/* ===================== PATCH DETAIL OVERLAY ===================== */
+
+.patchmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.patchmodal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.patchmodal__panel {
+  position: relative;
+  width: min(780px, 92vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: #1e1e1e;
+  border-top: 4px solid var(--yellow);
+  padding: 38px 44px 42px;
+}
+
+.patchmodal__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.patchmodal__close:hover { transform: scale(1.07); }
+
+.patchmodal__date {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+  margin-bottom: 6px;
+}
+
+.patchmodal__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 42px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-bottom: 26px;
+}
+
+.patchmodal__section { margin-bottom: 26px; }
+
+.patchmodal__section h4 {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333;
+}
+
+.patchmodal__section ul {
+  list-style: none;
+}
+
+.patchmodal__section li {
+  position: relative;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #d4d4d4;
+  padding-left: 20px;
+  margin-bottom: 9px;
+}
+
+.patchmodal__section li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  background: var(--yellow);
+  transform: rotate(45deg);
+}
+
+/* ======================= VIDEO MODAL ======================= */
+
+.vmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.vmodal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vmodal__box {
+  position: relative;
+  width: min(960px, 92vw);
+}
+
+.vmodal__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.vmodal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  padding: 6px;
+}
+
+/* ========================== PATCH NOTES ========================== */
+
+.patchnotes {
+  background: #111;
+  padding: 70px 0 80px;
+}
+
+.patchnotes__inner {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.patchnotes__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 36px;
+}
+
+.patchnotes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.pcard {
+  background: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.pcard::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 4px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.pcard:hover { transform: translateY(-4px); }
+.pcard:hover::after { transform: scaleX(1); }
+
+.pcard__img {
+  position: relative;
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+.pcard__badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--yellow);
+  color: #000;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+}
+
+.pcard__body {
+  padding: 20px 22px 26px;
+}
+
+.pcard__date {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+  margin-bottom: 6px;
+}
+
+.pcard__name {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.pcard__desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a3a3a3;
+}
+
+/* ============================ FOOTER ============================ */
+
+.footer {
+  background: #1e1e1e;
+  padding: 48px 0 34px;
+}
+
+.footer__inner {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.footer__main {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid #333;
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 14px 44px;
+  align-content: start;
+}
+
+.footer__links a {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b5b5b5;
+  transition: color 0.15s ease;
+}
+
+.footer__links a:hover { color: #fff; }
+
+.footer__social {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.footer__social a {
+  width: 24px;
+  height: 24px;
+  color: #b5b5b5;
+  transition: color 0.15s ease;
+}
+
+.footer__social a:hover { color: #fff; }
+.footer__social svg { width: 100%; height: 100%; fill: currentColor; }
+
+.footer__brands {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 26px 0;
+  border-bottom: 1px solid #333;
+  flex-wrap: wrap;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8f8f8f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.footer__brand svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.footer__brand:hover { color: #fff; }
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 26px;
+}
+
+.footer__rating {
+  width: 72px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.footer__legallinks {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 8px;
+}
+
+.footer__legallinks a {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b5b5b5;
+  transition: color 0.15s ease;
+}
+
+.footer__legallinks a:hover { color: #fff; }
+
+.footer__legaltext p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #6f6f6f;
+  max-width: 760px;
+}
+
+/* ======================= RESPONSIVE ======================= */
+
+@media (max-width: 1180px) {
+  .nav__links a { padding: 6px 7px; font-size: 11.5px; }
+}
+
+@media (max-width: 980px) {
+  .nav__links, .nav__divider { display: none; }
+  .nav__burger { display: flex; }
+  .nav__signin span { display: none; }
+  .nav__download { padding: 0 22px; }
+  .slide__content { left: 7%; }
+  .platform__close { top: -60px; }
+  .footer__main { flex-direction: column; }
+  .footer__links { grid-template-columns: repeat(3, auto); }
+  .patchnotes__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .nav__signin { display: none; }
+  .slide__eyebrow { font-size: 14px; }
+  .slide__sub { font-size: 16px; margin-bottom: 24px; }
+  .slide__logoimg { width: 260px; }
+  .slide__trailer { right: 20px; bottom: 22px; font-size: 12px; }
+  .tile { width: 140px; height: 140px; }
+  .tile__icon { width: 56px; height: 56px; }
+  .footer__links { grid-template-columns: repeat(2, auto); gap: 12px 28px; }
+  .footer__legal { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .patchnotes__grid { grid-template-columns: 1fr; }
+}
