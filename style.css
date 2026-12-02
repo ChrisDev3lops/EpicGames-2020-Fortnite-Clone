@@ -1,6 +1,4 @@
-/* ============================================================
-   Fortnite.com replica — May 2020 snapshot (Chapter 2 Season 2)
-   ============================================================ */
+
 
 :root {
   --nav-h: 56px;
@@ -29,8 +27,6 @@ body {
 
 a { text-decoration: none; color: inherit; }
 button { background: none; border: none; cursor: pointer; font-family: inherit; }
-
-/* ============================ NAV ============================ */
 
 .nav {
   position: fixed;
@@ -160,7 +156,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
 
 .nav__download:hover { background: var(--yellow-hover); }
 
-/* burger (mobile only) */
 .nav__burger {
   display: none;
   flex-direction: column;
@@ -201,8 +196,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   border-bottom: 1px solid #222;
 }
 
-/* ============================ HERO ============================ */
-
 .hero {
   position: relative;
   width: 100%;
@@ -231,13 +224,11 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   background-position: center;
 }
 
-/* --- slide 1 : Top Secret keyart --- */
 .slide--topsecret .slide__bg {
   background-image: url('assets/slide-topsecret.png');
   background-color: #b34a12;
 }
 
-/* --- slide 2 : Battle Pass (Brutus + henchman) --- */
 .slide--battlepass .slide__bg {
   background-image: url('assets/slide-battlepass.jpg');
   background-color: #000;
@@ -334,8 +325,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
 
 .slide__trailer:hover .slide__play { background: rgba(255, 255, 255, 0.18); }
 
-/* ============================ BUTTON ============================ */
-
 .btn {
   display: inline-block;
   padding: 15px 38px;
@@ -354,8 +343,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
 
 .btn--yellow:hover { background: var(--yellow-hover); }
 .btn:active { transform: scale(0.97); }
-
-/* ======================= CAROUSEL UI ======================= */
 
 .hero__arrow {
   position: absolute;
@@ -399,8 +386,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   background: #fff;
   transform: scale(1.15);
 }
-
-/* ============== "HOW WOULD YOU LIKE TO PLAY?" OVERLAY ============== */
 
 .platform {
   position: fixed;
@@ -508,8 +493,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   padding: 0 8px;
 }
 
-/* ===================== PATCH DETAIL OVERLAY ===================== */
-
 .patchmodal {
   position: fixed;
   inset: 0;
@@ -611,8 +594,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   transform: rotate(45deg);
 }
 
-/* ======================= VIDEO MODAL ======================= */
-
 .vmodal {
   position: fixed;
   inset: 0;
@@ -652,8 +633,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   line-height: 1;
   padding: 6px;
 }
-
-/* ========================== PATCH NOTES ========================== */
 
 .patchnotes {
   background: #111;
@@ -754,8 +733,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   line-height: 1.6;
   color: #a3a3a3;
 }
-
-/* ============================ FOOTER ============================ */
 
 .footer {
   background: #1e1e1e;
@@ -873,8 +850,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   max-width: 760px;
 }
 
-/* ========================= SUBPAGES ========================== */
-
 .page {
   background: #111;
   min-height: 72vh;
@@ -905,8 +880,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   max-width: 620px;
   margin-bottom: 40px;
 }
-
-/* ---------- STATUS ---------- */
 
 .status__banner {
   display: flex;
@@ -976,8 +949,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   background: currentColor;
   flex-shrink: 0;
 }
-
-/* ---------- DONATE ---------- */
 
 .dgrid {
   display: grid;
@@ -1076,8 +1047,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   max-width: 640px;
 }
 
-/* ---------- SHOP ---------- */
-
 .sgrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1155,8 +1124,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   margin-top: auto;
 }
 
-/* ---------- NEWS ---------- */
-
 .nfeature {
   position: relative;
   height: 380px;
@@ -1200,8 +1167,6 @@ button { background: none; border: none; cursor: pointer; font-family: inherit; 
   color: #d4d4d4;
   margin-bottom: 20px;
 }
-
-/* ======================= RESPONSIVE ======================= */
 
 @media (max-width: 1180px) {
   .nav__links a { padding: 6px 7px; font-size: 11.5px; }

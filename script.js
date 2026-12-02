@@ -1,16 +1,12 @@
-// Fortnite replica — carousel + overlays + mobile nav (guarded for subpages)
-
 (function () {
   const $ = (id) => document.getElementById(id);
 
-  /* ---------------- MOBILE MENU ---------------- */
   const burger = $('burger');
   const mobileMenu = $('mobileMenu');
   if (burger && mobileMenu) {
     burger.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
   }
 
-  /* ---------------- HERO CAROUSEL ---------------- */
   const hero = $('hero');
   const slides = Array.from(document.querySelectorAll('.slide'));
   const dotsWrap = $('dots');
@@ -68,7 +64,6 @@
     timer = setInterval(() => next(false), AUTOPLAY_MS);
   }
 
-  /* ---------- "HOW WOULD YOU LIKE TO PLAY?" OVERLAY ---------- */
   const platformOverlay = $('platformOverlay');
   const downloadBtn = $('downloadBtn');
   const platformClose = $('platformClose');
@@ -87,12 +82,11 @@
     platformOverlay.setAttribute('aria-hidden', 'true');
   }
 
-  /* ---------------- TRAILER VIDEO MODAL ---------------- */
   const videoModal = $('videoModal');
   const videoFrame = $('videoFrame');
   const trailerBtn = $('trailerBtn');
   const videoClose = $('videoClose');
-  const VIDEO_ID = 'JgPXMxW7zJk'; // C2S2 Top Secret trailer
+  const VIDEO_ID = 'JgPXMxW7zJk';
 
   if (videoModal && videoFrame && trailerBtn && videoClose) {
     trailerBtn.addEventListener('click', (e) => { e.preventDefault(); openVideo(); });
@@ -111,7 +105,6 @@
     videoModal.setAttribute('aria-hidden', 'true');
   }
 
-  /* ---------------- PATCH NOTES DETAIL OVERLAY ---------------- */
   const PATCH_DATA = {
     'v12.41': {
       title: 'Classified v12.41 Patch Notes',
@@ -212,7 +205,6 @@
     patchModal.setAttribute('aria-hidden', 'true');
   }
 
-  /* ---------------- GLOBAL KEYS ---------------- */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' && hero && slides.length) next(true);
     if (e.key === 'ArrowLeft' && hero && slides.length) prev(true);
